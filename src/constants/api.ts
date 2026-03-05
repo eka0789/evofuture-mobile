@@ -8,7 +8,7 @@ export const API_ENDPOINTS = {
     REFRESH: '/api/auth/refresh',
     OAUTH_GOOGLE: '/api/auth/google',
   },
-  
+
   // User endpoints
   USER: {
     PROFILE: '/api/user/profile',
@@ -17,7 +17,7 @@ export const API_ENDPOINTS = {
     PASSWORD: '/api/user/password',
     REFERRAL: '/api/user/referral',
   },
-  
+
   // Team endpoints
   TEAM: {
     LIST: '/api/team',
@@ -26,7 +26,7 @@ export const API_ENDPOINTS = {
     INVITE: (teamId: string) => `/api/team/${teamId}/invite`,
     ACCEPT_INVITE: (token: string) => `/api/team/invite/${token}`,
   },
-  
+
   // Organization endpoints
   ORGANIZATION: {
     LIST: '/api/organization',
@@ -35,34 +35,34 @@ export const API_ENDPOINTS = {
     INVITE: (orgId: string) => `/api/organization/${orgId}/invite`,
     BRANDING: (orgId: string) => `/api/organization/${orgId}/branding`,
   },
-  
+
   // Notification endpoints
   NOTIFICATIONS: {
     LIST: '/api/notifications',
     REGISTER: '/api/notifications/register',
   },
-  
+
   // Analytics endpoints
   ANALYTICS: {
     DASHBOARD: '/api/analytics',
     ADVANCED: '/api/analytics/advanced',
     EXPORT: '/api/export',
   },
-  
+
   // AI endpoints
   AI: {
     CHAT: '/api/ai/chat',
     RECOMMENDATIONS: '/api/ai/recommendations',
     ANALYZE: '/api/ai/analyze',
   },
-  
+
   // Billing endpoints
   STRIPE: {
     SUBSCRIPTION: '/api/stripe/subscription',
     INVOICES: '/api/stripe/invoices',
     CHECKOUT: '/api/stripe/checkout',
   },
-  
+
   // Search endpoint
   SEARCH: '/api/search',
 };
