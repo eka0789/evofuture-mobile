@@ -1,4 +1,4 @@
-# Evolution Future Mobile App
+# Evolution Future Mobile App With EXPO
 
 Cross-platform mobile application for the Evolution Future SaaS platform built with React Native and Expo.
 
