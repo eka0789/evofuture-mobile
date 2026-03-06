@@ -86,3 +86,76 @@ export const SHADOWS = {
     elevation: 5,
   },
 };
+
+/**
+ * Responsive scaling utilities
+ * Requirement 1.5: Implement responsive layouts that adapt to different screen sizes
+ */
+import { Dimensions, PixelRatio } from 'react-native';
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+
+// Base dimensions (iPhone 11 Pro)
+const BASE_WIDTH = 375;
+const BASE_HEIGHT = 812;
+
+/**
+ * Scale size based on screen width
+ */
+export const scale = (size: number): number => {
+  return (SCREEN_WIDTH / BASE_WIDTH) * size;
+};
+
+/**
+ * Scale size based on screen height
+ */
+export const verticalScale = (size: number): number => {
+  return (SCREEN_HEIGHT / BASE_HEIGHT) * size;
+};
+
+/**
+ * Moderate scale with custom factor
+ * @param size - Base size to scale
+ * @param factor - Scaling factor (0-1), default 0.5
+ */
+export const moderateScale = (size: number, factor: number = 0.5): number => {
+  return size + (scale(size) - size) * factor;
+};
+
+/**
+ * Check if device is a small screen
+ */
+export const isSmallDevice = (): boolean => {
+  return SCREEN_WIDTH < 375;
+};
+
+/**
+ * Check if device is a tablet
+ */
+export const isTablet = (): boolean => {
+  const pixelDensity = PixelRatio.get();
+  const adjustedWidth = SCREEN_WIDTH * pixelDensity;
+  const adjustedHeight = SCREEN_HEIGHT * pixelDensity;
+  
+  if (pixelDensity < 2 && (adjustedWidth >= 1000 || adjustedHeight >= 1000)) {
+    return true;
+  }
+  
+  return pixelDensity === 2 && (adjustedWidth >= 1920 || adjustedHeight >= 1920);
+};
+
+/**
+ * Get responsive value based on device size
+ * @param small - Value for small devices
+ * @param medium - Value for medium devices
+ * @param large - Value for large devices (tablets)
+ */
+export const getResponsiveValue = <T,>(
+  small: T,
+  medium: T,
+  large: T
+): T => {
+  if (isTablet()) return large;
+  if (isSmallDevice()) return small;
+  return medium;
+};
