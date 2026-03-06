@@ -118,3 +118,39 @@ export interface PaginatedResponse<T> {
   total: number;
   hasMore: boolean;
 }
+
+// Storage Types
+export interface CacheEntry<T> {
+  key: string;
+  data: T;
+  timestamp: Date;
+  ttl: number; // Time to live in seconds
+}
+
+export interface StorageConfig {
+  ttl: number; // Time to live in seconds
+}
+
+// Sync Queue Types
+export type SyncPriority = 'high' | 'medium' | 'low';
+export type SyncOperationType = 'create' | 'update' | 'delete';
+export type ConflictStrategy = 'server-wins' | 'client-wins' | 'merge';
+
+export interface SyncQueueItem {
+  id: string;
+  type: SyncOperationType;
+  resource: string;
+  data: unknown;
+  timestamp: Date;
+  retryCount: number;
+  priority: SyncPriority;
+  conflictStrategy?: ConflictStrategy;
+}
+
+export interface SyncStatus {
+  isOnline: boolean;
+  isSyncing: boolean;
+  lastSyncAt?: Date;
+  queueLength: number;
+  failedItems: number;
+}
